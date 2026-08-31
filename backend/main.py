@@ -31,6 +31,7 @@ from .command_handler import execute_command
 from .intent_router import route_intent, intent_to_dict
 from .chatbot import answer_to_ws
 from .whisper_transcriber import init_whisper, transcribe_base64
+from .database import db_manager
 
 logging.basicConfig(
     level=getattr(logging, settings.LOG_LEVEL.upper(), logging.INFO),
@@ -48,6 +49,9 @@ async def lifespan(app: FastAPI):
     global opcua_client
 
     logger.info("=== Mirac CNC Backend Starting ===")
+    
+    # Initialize Database Connection
+    await db_manager.connect()
 
     if settings.SIMULATE:
         logger.info("[Startup] SIMULATE=true but simulation mode has been removed.")
@@ -78,6 +82,9 @@ async def lifespan(app: FastAPI):
     logger.info("=== Mirac CNC Backend Shutting Down ===")
     if opcua_client:
         await opcua_client.disconnect()
+        
+    # Disconnect Database
+    await db_manager.disconnect()
 
 
 async def _preload_whisper():

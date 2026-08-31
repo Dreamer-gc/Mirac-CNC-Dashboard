@@ -8,3 +8,4 @@ openai-whisper>=20231117
 torch>=2.0.0
 numpy>=1.24.0
 pydantic-settings>=2.0.0
+asyncpg>=0.29.0

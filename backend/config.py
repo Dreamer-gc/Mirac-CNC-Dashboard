@@ -33,6 +33,13 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     LOG_LEVEL: str = "INFO"
 
+    # PostgreSQL Database
+    DB_NAME: str = "python"
+    DB_USER: str = "postgres"
+    DB_PASSWORD: str = "Dre@m296"
+    DB_HOST: str = "localhost"
+    DB_PORT: str = "5432"
+
     # Whisper model size: tiny | base | small | medium | large
     WHISPER_MODEL: str = "base"
 
