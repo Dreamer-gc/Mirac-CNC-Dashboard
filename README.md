@@ -12,7 +12,6 @@ A modern, real-time industrial digital twin and remote monitoring dashboard for 
 5. [Getting Started (Step-by-Step Setup)](#-getting-started-step-by-step-setup)
 6. [Hardware & OPC UA Tag Integration](#-hardware--opc-ua-tag-integration)
 7. [Voice AI & Intent Router Flow](#-voice-ai--intent-router-flow)
-8. [Git Repository Guide](#-git-repository-guide)
 
 ---
 
@@ -173,14 +172,3 @@ START_KEY=MIRAC_SECRET_2026
 ```
 
 ---
-
-## 🐙 Git Repository Guide
-
-The `.git` repository is located inside the **`Mirac-CNC-Dashboard`** folder. 
-
-When pushing your commits to GitHub or your remote origin, make sure to run `git push` inside this directory:
-
-```powershell
-cd "d:\Robofest Hackathon project\Final\Mirac-CNC-Dashboard"
-git push origin main
-```
